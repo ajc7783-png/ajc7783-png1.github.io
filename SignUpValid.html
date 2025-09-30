@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang ="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>PedalPoint - SignUp</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-+qdLaXWb1y6gk0rA2QG6k6Q5Q5M8y1gq2j2b1r5g6k7L9zvF6Q0Yf1KZ8+O3BfQG"
+          crossorigin="anonymous">
+
+    <link rel="stylesheet" href="StoreFrontValid.css">
+
+    <style>
+        body {
+            background-color: #faf7f2;
+            font-family: Georgia, 'Times New Roman', Times, serif
+        }
+        header img {max-height:75px; margin-right:10px;}
+        .card {border-radius: 10px}
+        .error-msg{color: red; font-size: 0.83rem; display:none;}
+        .is-invalid{border-color: red;}
+    
+    </style>
+</head>
+
+<body>
+    <header class="d-flex align-items-center p-3" style="background-color:bisque; color:#fff;">
+        <div class="container d-flex align-items-center">
+            <img src="guitar-pedal.png" alt="Store Logo" style="width: 96px; height: auto;">
+            <div>
+                <h1 class="h3 mb-0">PedalPoint!!</h1>
+                <small>Handmade guitar pedals & effects</small>
+            </div>
+        </div>
+    </header>
+    <nav class="bg-aquamarine" style="background-color:aquamarine;">
+        <div class="container">
+            <ul class="nav justify-content-center py-3">
+                <li class="nav-item"><a class="nav-link fw-bold text-white" href="StoreFrontValid.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold text-white" href="#">Content</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold text-white" href="#">About</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold text-white" href="SignUpValid.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="card-title mb-3 text-center">Account Developer</h3>
+                        <p class="text-center text-muted small">Sign up for Deals and Savings</p>
+
+                        <form id="SignupForm" novalidate>
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" placeholder="Enter Username" onfocusout="validate(this)">
+                                <div class="error-msg">Enter a Username (5+characters)</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter Username" onfocusout="validate(this)">
+                                <div class="error-msg">Type a valid Email</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" placeholder="Enter Username" onfocusout="validate(this)">
+                                <div class="error-msg">Input a Password</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm your Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Enter Username" onfocusout="validate(this)">
+                                <div class="error-msg" id="confirmFeedback">Match Password</div>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Create Account</button>
+                            </div>
+
+                            <div class="mt-3 text-center">
+                                <small>Already have an Account? <a href="StoreFront.HTML">Return Home</a></small>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-3 text-muted small">
+                    Do you agree for our terms?
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Comfy Page</p>
+        <p>We're on Instagram!</p>
+    </footer>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ENjdO4Dr2bkBIFxQpeo5sW2m2b1m6gWbYVv0qC0X1K1ME+q0v1p9QKZ1w3Q9MZ2x"
+            crossorigin="anonymous"></script>
+    
+    <script>
+        function validate(obj){
+            const id = obj.id;
+            const value = obj.value.trim();
+            const errorMsg = obj.nextElementSibling;
+
+            obj.classList.remove("is-invalid");
+            errorMsg.style.display = "none";
+
+            if(id == "username" && value.length < 5) {
+                obj.classList.add("is-invalid");
+                errorMsg.style.display = "block";
+            }
+
+            if (id == "email"){
+                const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+                if (!emailPattern.test(value)){
+                    obj.classList.add("is-invalid");
+                    errorMsg.style.display = "block";
+                }
+            }
+
+            if (id == "password" && value.length < 7) {
+                obj.classList.add("is-invalid");
+                errorMsg.style.display = "block";
+            }
+
+            if (id == "confirmPassword") {
+                const password = document.getElementById("password").value;
+                if(value !== password || value.length < 7) {
+                    obj.classList.add("is-invalid");
+                    errorMsg.style.display = "block";
+                }
+            }
+        }
+
+        document.getElementById("SignUpForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            let inputs = this.querySelectorAll("input");
+            let valid = true;
+
+            inputs.forEach(inp => {
+                validate(inp);
+                if (inp.classList.contains("is-invalid")) valid = false;
+            });
+
+            if (valid) {
+                alert("Sign-Up form is good");
+                this.reset();
+                inputs.forEach(inp => {
+                    inp.classList.remove("is-invalid");
+                    inp.nextElementSibling.style.display = "none";
+                });
+            }
+        });
+
+
+    </script>
+
+</body>
+
+
+</html>
